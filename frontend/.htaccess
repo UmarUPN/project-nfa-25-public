@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# biarkan request untuk file/dir nyata lewat
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# arahkan semua yang lain ke index.html (SPA)
+RewriteRule ^ index.html [L]
+</IfModule>
